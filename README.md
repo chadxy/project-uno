@@ -2,6 +2,10 @@
 
 Project Uno is a scratch workspace for trying small ideas, comparing approaches, and saving reproducible examples. Each experiment lives in its own directory so you can revisit a result without reconstructing the setup from Git history.
 
+## Featured experiment
+
+[Drift wallpaper studio](experiments/drift/README.md) offers animated landscapes, local photo playlists and static wallpapers for Windows and Linux. [Browse downloads](https://github.com/chadxy/project-uno/releases).
+
 There is no shared runtime or build step. Choose tools per experiment and keep dependencies, sample inputs, and instructions alongside the code.
 
 ## Start an experiment
