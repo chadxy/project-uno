@@ -1,0 +1,30 @@
+# Project Uno
+
+Project Uno is a scratch workspace for trying small ideas, comparing approaches, and saving reproducible examples. Each experiment lives in its own directory so you can revisit a result without reconstructing the setup from Git history.
+
+There is no shared runtime or build step. Choose tools per experiment and keep dependencies, sample inputs, and instructions alongside the code.
+
+## Start an experiment
+
+From an up-to-date main branch, replace `csv-parsing` with a short name for your idea.
+
+```sh
+git switch -c experiment/csv-parsing
+mkdir experiments/csv-parsing
+cp experiments/TEMPLATE.md experiments/csv-parsing/README.md
+```
+
+Write down the question before you start. Add the smallest example that answers it, then run the documented steps from a clean checkout. Record surprising results and failed approaches too.
+
+## Save the result
+
+```sh
+git add experiments/csv-parsing
+git diff --cached
+git commit -m "Compare CSV parsing with quoted delimiters"
+git push -u origin HEAD
+```
+
+Open a pull request explaining what you learned. Merge useful examples into `main` and close abandoned trials with a short explanation. Move projects that need independent releases into their own repositories.
+
+Use synthetic data. Keep credentials, private inputs, and generated output out of commits. Use `scratch/` for local files and `.env.example` for placeholder settings.
