@@ -32,3 +32,11 @@ git push -u origin HEAD
 Open a pull request explaining what you learned. Merge useful examples into `main` and close abandoned trials with a short explanation. Move projects that need independent releases into their own repositories.
 
 Use synthetic data. Keep credentials, private inputs, and generated output out of commits. Use `scratch/` for local files and `.env.example` for placeholder settings.
+
+## Feedback and contributions
+
+[Report a bug or suggest a feature](https://github.com/chadxy/project-uno/issues/new/choose). The [contribution guide](CONTRIBUTING.md) explains what to include, how reviews work and what to keep private.
+
+## License
+
+Project Uno's original code, artwork and documentation, including Drift, are available under the [MIT License](LICENSE). You may use, modify and redistribute them, including commercially, with the copyright and permission notice. [Third-party components](THIRD_PARTY.md) retain their own terms.
