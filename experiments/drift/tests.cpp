@@ -32,6 +32,19 @@ int main() {
   assert(!app.fit->visible());
   app.advanced->do_callback();
   assert(app.fit->visible());
+  // The old shuffle could hit a corrupt entry, wrap back to the
+  // current photo, and stop before checking the other readable one.
+  app.loadList({good, good, bad});
+  app.randomize = true;
+  app.rng.seed(1);
+  app.advance();
+  assert(app.index == 4);
+  app.randomize = false;
+  app.loadList({bad, good, bad});
+  assert(app.index == 4 && app.files.size() == 3);
+  auto saved = app.source;
+  app.protect([&] { app.loadList({bad, bad}); });
+  assert(app.index == 4 && app.source == saved && app.files.at(1) == good);
   app.loadList({good, bad, good});
   assert(app.index == 3);
   app.advance();
@@ -39,8 +52,10 @@ int main() {
   app.protect([&] { app.loadList({bad}); });
   assert(app.files.size() == 3 && app.index == 5);
   fs::remove(good);
-  app.advance();
-  assert(app.index == 5);
+  app.interval->do_callback();
+  app.due = Clock::now();
+  app.tick();
+  assert(app.index == 5 && app.intervalId == 0);
   app.tiles[0]->do_callback();
   assert(app.files.empty());
   for (int i = 0; i < 12; i++) {

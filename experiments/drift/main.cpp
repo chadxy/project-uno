@@ -201,26 +201,34 @@ struct App {
       background->redraw();
   }
   void advance() {
-    int n = files.empty() ? 3 : int(files.size()),
-        offset = files.empty() ? 0 : 3;
-    int j = index < offset
-                ? 0
-                : (index - offset +
-                   (randomize && n > 1 ? 1 + int(rng() % (n - 1)) : 1)) %
-                      n;
-    for (int k = 0; k < n; k++) {
+    const int count = files.empty() ? 3 : int(files.size());
+    const int offset = files.empty() ? 0 : 3;
+    if (count == 1) {
+      say("Only one photo in this playlist.");
+      return;
+    }
+    // Visit each alternative at most once. The current frame is cached,
+    // so selecting it would falsely count as a successful file read.
+    vector<int> candidates;
+    for (int step = 1; step < count; ++step)
+      candidates.push_back(offset + (index - offset + step) % count);
+    if (randomize)
+      shuffle(candidates.begin(), candidates.end(), rng);
+    for (int candidate : candidates) {
       try {
-        selectScene(offset + (j + k) % n);
-        say(k ? "Skipped an unreadable photo." : "Scene changed.");
+        selectScene(candidate);
+        say(candidate == candidates.front() ? "Scene changed."
+                                            : "Skipped unreadable photos.");
         return;
       } catch (const runtime_error &) {
-        if (k + 1 == n) {
-          intervalId = 0;
-          labels();
+        if (files.empty())
           throw;
-        }
       }
     }
+    intervalId = 0;
+    labels();
+    say("No other readable photos. Rotation stopped. Check files and try Next.",
+        true);
   }
   void browse() {
     Fl_Native_File_Chooser dialog;
@@ -240,17 +248,28 @@ struct App {
     loadList(move(list));
   }
   void loadList(vector<string> list) {
+    if (list.empty() || list.size() > 100)
+      throw runtime_error("Choose between 1 and 100 photos.");
     int old = index;
     files.swap(list);
-    index = -1;
+    index = -1; // New paths can reuse the previous playlist's indices.
     try {
-      selectScene(3);
+      for (size_t i = 0; i < files.size(); ++i) {
+        try {
+          selectScene(3 + int(i));
+          say(i ? "Photo playlist loaded. Skipped unreadable photos."
+                : "Photo playlist loaded. Next cycles your photos.");
+          return;
+        } catch (const runtime_error &) {
+          if (i + 1 == files.size())
+            throw;
+        }
+      }
     } catch (...) {
       files.swap(list);
       index = old;
       throw;
     }
-    say("Photo playlist loaded. Next cycles your photos.");
   }
   void stop() {
     background = nullptr;
