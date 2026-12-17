@@ -1,4 +1,4 @@
-# Drift 0.1.0
+# Drift — development after 0.1.0
 
 A small offline wallpaper studio for Project Uno. Choose an illustrated landscape or your own photos, preview motion, then apply a still or start a live layer. Drift uses no account, network service or background installer.
 
@@ -32,7 +32,7 @@ Extract the archive first. Both packages target **64-bit x86**.
 
 The live layer targets the first screen. On X11 it sits below normal windows and ignores mouse input. If hidden, stop live and use a still. Live frames are capped at roughly 15 fps. High resolutions use more CPU. Choose no motion to avoid continuous repaints. No video playback, automatic startup or saved playlists in this version.
 
-Use trusted photos up to 50 MB, 25 megapixels and 10,000 pixels per side. Loading large photos may briefly pause the controls. No EXIF auto-rotation. Missing or corrupt entries are skipped during rotation. If import fails on the first photo, reselect without that file.
+Use trusted photos up to 50 MB, 25 megapixels and 10,000 pixels per side. Loading large photos may briefly pause the controls. No EXIF auto-rotation. In this development build, Drift opens the first readable photo and keeps the previous playlist if the whole selection fails. Next and timed rotation skip unreadable entries, including in shuffle mode. If no other photo can open, Drift keeps the current image and turns rotation off. Restore the missing files or choose a new playlist, then select a rotation interval again.
 
 Drift stores up to two BMP snapshots under `%LOCALAPPDATA%\Drift` or `~/.local/share/drift`. They can include personal photos. Use system settings to restore your earlier wallpaper before deleting the snapshots. Closing Drift or pressing Escape ends live playback. If your desktop shell restarts, relaunch Drift.
 
