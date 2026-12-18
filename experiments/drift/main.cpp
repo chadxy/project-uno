@@ -301,15 +301,13 @@ struct App {
     labels();
     say("Live layer started. Keep Drift open. If hidden, try Set still.");
   }
-  void apply() {
+  void apply(void (*save)(const Frame &) = saveStill) {
     if (job.valid())
       return;
     int x, y, w, h;
     Fl::screen_xywh(x, y, w, h, 0);
     auto img = make(index, w, h, source);
-    if (live)
-      stop();
-    job = async(launch::async, [img] { saveStill(*img); });
+    job = async(launch::async, [img, save] { save(*img); });
     still->deactivate();
     liveButton->deactivate();
     say("Applying a snapshot...");
@@ -320,7 +318,10 @@ struct App {
       still->activate();
       liveButton->activate();
       protect([&] {
+        // Keep the existing live layer until the desktop accepts the still.
         job.get();
+        if (live)
+          stop();
         say("Still wallpaper applied. You can close Drift.");
       });
     }

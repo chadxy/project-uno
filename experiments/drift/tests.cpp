@@ -78,6 +78,24 @@ int main() {
   assert(uri("/a b#") == "file:///a%20b%23");
   assert(run({"true"}) && !run({"false"}));
   if (getenv("DRIFT_TEST_DISPLAY")) {
+    // Simulate both desktop outcomes without touching real wallpaper settings.
+    app.start();
+    auto layer = app.live.get();
+    app.apply([](const Frame &) { throw runtime_error("Snapshot failed"); });
+    assert(!app.still->active() && !app.liveButton->active());
+    app.job.wait();
+    app.tick();
+    assert(app.live.get() == layer && app.background);
+    assert(string(app.status->label()) == "Snapshot failed");
+    assert(app.still->active() && app.liveButton->active());
+
+    app.apply([](const Frame &) {});
+    assert(app.live.get() == layer);
+    app.job.wait();
+    app.tick();
+    assert(!app.live && !app.background);
+    assert(app.still->active() && app.liveButton->active());
+
     for (int i = 0; i < 3; i++) {
       app.start();
       Fl::check();
