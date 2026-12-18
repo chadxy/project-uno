@@ -4,7 +4,7 @@ Project Uno is a scratch workspace for trying small ideas, comparing approaches,
 
 ## Featured experiment
 
-[Drift wallpaper studio](experiments/drift/README.md) is an offline wallpaper studio for Windows and Linux with animated landscapes, shuffled photo playlists and static backgrounds. [Browse downloads](https://github.com/chadxy/project-uno/releases) or [see upcoming fixes](experiments/drift/CHANGELOG.md).
+[Drift wallpaper studio](experiments/drift/README.md) is an offline wallpaper studio for Windows and Linux with animated landscapes, shuffled photo playlists and static backgrounds. [Browse releases](https://github.com/chadxy/project-uno/releases) or check the [Drift changelog](experiments/drift/CHANGELOG.md) for fixes to photo rotation and live wallpaper recovery.
 
 There is no shared runtime or build step. Choose tools per experiment and keep dependencies, sample inputs, and instructions alongside the code.
 

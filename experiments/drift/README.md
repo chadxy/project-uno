@@ -15,7 +15,7 @@ Extract the archive first. Both packages target **64-bit x86**.
 
 1. Pick one of the three scenes, or use **+ Photos** to select up to 100 local JPEG, PNG or BMP files. Ctrl-click to select several. A new selection replaces the playlist. Selecting a landscape switches back to the three built-in scenes.
 2. Click **Motion** to cycle through snow, rain, fireflies and no motion. **Rotate** cycles through off, 1, 5, 15 and 60 minutes. **In order** toggles shuffle. **Next** advances immediately.
-3. **Set still** stops the live layer and changes your system wallpaper to the base image without particles. The image stays after closing. **Start live** runs the animated layer and rotation while Drift stays open. Minimize the controls to keep it running. **Stop live** removes the layer. Rotation by itself only changes the preview.
+3. **Set still** applies the base image without particles. In this development build, live playback stops only after the wallpaper change succeeds. If Drift reports an error, playback continues and you can retry. The image stays after closing. **Start live** runs the animated layer and rotation while Drift stays open. Minimize the controls to keep it running. **Stop live** removes the layer. Rotation by itself only changes the preview.
 4. **Advanced** adds photo crop or letterbox, brightness from 40% to 100%, and motion speed from 1× to 3×. Changes affect the preview and active live layer. Click **Set still** again to update a saved background.
 
 ![Advanced controls with the Polar Tide scene](advanced.png)
@@ -48,6 +48,6 @@ make windows MINGW=x86_64-w64-mingw32
 
 Use the POSIX MinGW gcc and g++ alternatives for the Windows build. Output is in `build/`. The Makefile verifies downloaded source hashes. To exercise live windows in a disposable X display, install xvfb and xauth, then run `DRIFT_TEST_DISPLAY=1 xvfb-run -a build/tests`. Tests cover rendering, bitmap round trips, invalid images, playlist recovery, layout changes, timers and desktop helper failures. They never set your real wallpaper.
 
-This preview was smoke-tested on Debian 13 under Xvfb and with the Windows executable under Wine 10. Native Windows releases, physical monitors and individual Linux shells still need field tests. Linux helper calls were simulated. Wine could set a still but did not expose the live layer.
+The original 0.1.0 preview was smoke-tested on Debian 13 under Xvfb and with the Windows executable under Wine 10. Native Windows releases, physical monitors and individual Linux shells still need field tests. Linux helper calls were simulated. Wine could set a still but did not expose the live layer.
 
 Drift is based in part on the work of the FLTK project. Image decoding uses stb_image in the public domain. See [build instructions and dependency hashes](Makefile) and [regression tests](tests.cpp).
